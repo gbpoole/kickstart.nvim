@@ -10,6 +10,11 @@ for _, dir in ipairs { vim.o.directory, vim.o.backupdir, vim.o.undodir } do
 end
 vim.o.swapfile = false
 
+-- No plugin here is written in these languages (Python's provider stays: pynvim is in gbpEnv's default env)
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_node_provider = 0
+
 vim.o.relativenumber = true
 vim.o.cursorlineopt = 'number' -- Highlight the line number only
 vim.o.scrolloff = 20

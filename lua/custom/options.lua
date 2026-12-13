@@ -22,7 +22,7 @@ vim.o.cmdheight = 2
 vim.o.title = true -- Show the file name in the terminal's title
 vim.o.pumblend = 20 -- Opacity of the completion menu
 
-vim.o.autowrite = true -- Write the buffer when switching files
+-- No 'autowrite': writing Claude's proposal buffer (as <C-^> or :make would) accepts its edit
 vim.o.autoread = true -- Reload a buffer changed on disk (when nothing in it has changed here)
 vim.o.gdefault = true -- :s replaces every match on the line, without /g
 vim.o.spelllang = 'en_au'

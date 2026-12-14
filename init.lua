@@ -1025,6 +1025,7 @@ do
   }
   -- vimtex highlights LaTeX itself, and asks that treesitter leave it alone
   local skip_languages = { latex = true }
+  vim.g.gbp_parsers = parsers -- (gbpEnv's test_nvim.sh waits for these to install)
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer

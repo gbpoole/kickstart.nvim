@@ -1,0 +1,169 @@
+*gbp.txt*  *gbp*  gbp's Editor: working with an Agent, and the keys by task
+
+The Editor is this Neovim; an Agent is Claude Code or opencode.  The Agent is
+the main tool: it runs in a tmux window of its own (the Agent window), and the
+Editor opens beside it to Review what the Agent changed.  <leader> is <Space>;
+<leader>? opens this help.
+
+1. The loop ................................................ |gbp-loop|
+2. tmux keys ............................................... |gbp-tmux|
+3. Agents .................................................. |gbp-agents|
+4. Review and git .......................................... |gbp-review|
+5. Finding ................................................. |gbp-find|
+6. Moving .................................................. |gbp-move|
+7. Code .................................................... |gbp-code|
+8. Editing ................................................. |gbp-edit|
+9. Files, writing, toggles ................................. |gbp-misc|
+10. Looking after the Editor ............................... |gbp-upkeep|
+
+==============================================================================
+1. The loop                                                         *gbp-loop*
+
+  1. `prefix C` (Claude Code) or `prefix O` (opencode): the Agent window, made
+     in the current pane's directory if the session has none.  Ask the Agent
+     for something.
+  2. `prefix E`: the Editor, opened on the Review (|:Review|) as a column on
+     the right.  Files the Agent changes reload as it works, also while the
+     Editor is in the background, and a message says which.
+  3. Read the changes: `]c`/`[c` between hunks, <leader>hs stages one you
+     accept, <leader>hr resets one you don't.  In a small window, `prefix z`
+     zooms the Editor.
+  4. Point the Agent at something: select it and <leader>acs (Claude) or
+     <leader>aoa (opencode); the Agent sees what's open and selected here.
+  5. `prefix E` again: back to the Agent.  Commit when the Review is clean.
+
+An edit the Agent proposes (rather than just writes) opens here as a diff for
+Edit approval: see |gbp-agents|.
+
+==============================================================================
+2. tmux keys                                                        *gbp-tmux*
+
+  prefix C          Claude Code: the one in this session, or else a new
+                    window running `claude --ide`
+  prefix O          opencode: the same, with `opencode --port`
+  prefix E          from the Agent, the Editor (opening it on the Review,
+                    full height on the right, 60% wide); from the Editor,
+                    back to the Agent
+  prefix z          zoom the pane (tmux's own)
+  prefix N          a new session, by name, in this directory
+  prefix f          the sessionizer: pick a project or session
+  C-h C-j C-k C-l   move between Editor windows and tmux panes alike
+
+==============================================================================
+3. Agents                                                         *gbp-agents*
+
+Claude Code ~
+In Claude, `/ide` connects to this Editor (`claude --ide` does it at start).
+
+  <leader>acs       send the selection (in oil: the file under the cursor)
+  <leader>acb       add this buffer
+  <leader>acc       connection status
+  :w  <leader>aca   accept the proposed edit (in its diff)
+  :q  <leader>acd   reject it
+  <leader>acq       close all of Claude's diffs
+
+opencode ~
+Found by its directory: run it as `opencode --port` (`prefix O` does).
+
+  <leader>aoa       ask about the cursor or selection (@this)
+  <leader>aob       ask about this buffer (@buffer)
+  <leader>aos       pick a prompt (explain, review, fix, test, ...) or command
+  da  dr            accept, reject the proposed edit (in its diff tab)
+
+==============================================================================
+4. Review and git                                      *gbp-review* *:Review*
+
+  :Review  <leader>gr   the working tree's changes, file by file (diffview)
+  <leader>gb        the branch's changes since a base (asks; origin/HEAD)
+  <leader>gf        this file's history       <leader>gl   the repo's log
+  <leader>gq        close the review
+
+In a buffer (gitsigns):
+  ]c  [c            next, previous hunk
+  <leader>hs  hr    stage, reset the hunk (or the selected lines)
+  <leader>hS  hR    stage, reset the buffer
+  <leader>hp  hi    preview the hunk, inline
+  <leader>hb        blame the line         <leader>tb  toggle line blame
+  <leader>hd  hD    diff against the index, the last commit
+  <leader>hq  hQ    hunks in the quickfix list: this file, the repo
+  ih                the hunk, as a text object
+
+==============================================================================
+5. Finding                                                          *gbp-find*
+
+  <leader>sf        files                  <leader>sg   grep
+  <leader>sw        the word (or selection)
+  <leader><leader>  open buffers           <leader>s.   recent files
+  <leader>/         in this buffer         <leader>s/   in open files
+  <leader>sR        search and replace in the project (grug-far)
+  <leader>sd        diagnostics            <leader>sh   help
+  <leader>sk        keymaps                <leader>sc   commands
+  <leader>sr        resume the last search <leader>sn   the Editor's files
+
+==============================================================================
+6. Moving                                                           *gbp-move*
+
+  <leader>j         jump to any visible place (flash: type, then the label)
+  <leader>J         select a treesitter node by label
+  r  R              (after an operator) act on a remote place, a node
+  ]d  [d            next, previous diagnostic        ]q  [q   quickfix items
+  <C-w>d            the diagnostic under the cursor
+
+==============================================================================
+7. Code                                                             *gbp-code*
+
+When a language server is attached:
+  grd  grD          definition, declaration
+  grr  gri  grt     references, implementations, type definition
+  grn               rename                 gra   code action
+  gO   gW           symbols in the document, the workspace
+  K                 hover                  <leader>th  toggle inlay hints
+
+  <leader>f         format (Lua and Python also format on save)
+  <leader>tf        toggle format on save (:FormatToggle; :FormatDisable! for
+                    this buffer only)
+  <leader>cd        docstring (Neogen)
+  <leader>cs  cl    symbols, LSP locations (Trouble)
+  <leader>xx  xX    diagnostics, the buffer's (Trouble)
+  <leader>xL  xQ    the location, quickfix list (Trouble)
+  <leader>q         diagnostics in the location list
+
+==============================================================================
+8. Editing                                                          *gbp-edit*
+
+Text objects, after an operator or in Visual mode (mini.ai): `a`/`i` and
+  f  c  o           function, class, block (conditional or loop)
+  ( [ { " ' ` q b   brackets, quotes, any quote, any bracket
+  in  an            the node inside, around (and ]n [n to move by node)
+
+Surround (mini.surround):
+  sa{motion}{char}  add                    sd{char}  delete
+  sr{old}{new}      replace                sh  sf  sF  highlight, find
+
+  gc{motion}  gcc   comment                <leader>U  the undo tree
+
+==============================================================================
+9. Files, writing, toggles                                          *gbp-misc*
+
+  \                 the directory of this file (oil: edit it like a buffer,
+                    :w applies; - goes up)
+  <Space>ll         (TeX) compile continuously; <Space>lv view, in Skim
+                    on macOS; <Space>le errors (vimtex)
+  Markdown renders in place (render-markdown); `:RenderMarkdown toggle`.
+  <leader>t...      toggles: f format on save, h inlay hints, b blame,
+                    w word diff
+
+==============================================================================
+10. Looking after the Editor                                      *gbp-upkeep*
+
+  :packupdate       update the plugins (then commit nvim-pack-lock.json, the
+                    Pins, in the Editor's repo)
+  :Mason            language servers and tools
+  :checkhealth custom   what the Editor skipped (tools whose runtime is
+                    missing) and the programs it uses
+  :checkhealth      everything
+
+The Editor's own files: lua/custom/ (options, keymaps, reload) and
+lua/custom/plugins/, on top of kickstart's init.lua.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:

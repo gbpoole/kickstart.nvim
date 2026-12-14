@@ -6,7 +6,10 @@
 -- Claude Code: in Claude, /ide connects to this Editor (`claude --ide` does it at start).
 --  A proposed edit opens as a diff: :w or <leader>aca accepts it, :q or <leader>acd rejects it.
 vim.pack.add { 'https://github.com/coder/claudecode.nvim' }
-require('claudecode').setup { terminal = { provider = 'none' } } -- Claude runs in tmux, not here
+require('claudecode').setup {
+  terminal = { provider = 'none' }, -- Claude runs in tmux, not here
+  log_level = 'warn', -- not 'info', which starts and quits the Editor with a message
+}
 vim.keymap.set('v', '<leader>acs', '<cmd>ClaudeCodeSend<cr>', { desc = '[A]gent [C]laude: [s]end the selection' })
 vim.keymap.set('n', '<leader>acb', '<cmd>ClaudeCodeAdd %<cr>', { desc = '[A]gent [C]laude: add this [b]uffer' })
 vim.keymap.set('n', '<leader>aca', '<cmd>ClaudeCodeDiffAccept<cr>', { desc = '[A]gent [C]laude: [a]ccept the proposed edit' })

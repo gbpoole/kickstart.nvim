@@ -3,7 +3,8 @@
 The Editor is this Neovim; an Agent is Claude Code or opencode.  The Agent is
 the main tool: it runs in a tmux window of its own (the Agent window), and the
 Editor opens beside it to Review what the Agent changed.  <leader> is <Space>;
-<leader>? opens this help.
+<leader>H opens this help, and <leader>? lists every key, to search (as tmux's
+prefix ? does its own).  which-key shows what follows a key as you type it.
 
 1. The loop ................................................ |gbp-loop|
 2. tmux keys ............................................... |gbp-tmux|
@@ -44,6 +45,7 @@ Edit approval: see |gbp-agents|.
   prefix E          from the Agent, the Editor (opening it on the Review,
                     full height on the right, 60% wide); from the Editor,
                     back to the Agent
+  prefix ?          tmux's keys, gbpEnv's first, to search
   prefix z          zoom the pane (tmux's own)
   prefix H J K L    resize the pane
   prefix P          the pane mode (PANE on the status line), with no prefix:

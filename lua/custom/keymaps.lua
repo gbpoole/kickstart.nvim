@@ -1,6 +1,8 @@
 -- gbp's keymaps and commands that belong to no plugin
 
-vim.keymap.set('n', '<leader>?', '<cmd>help gbp<cr>', { desc = "The Editor's keys by task (:help gbp)" })
+-- The keys: all of them, to search (as tmux's <prefix>-? lists its own), and the guide to them
+vim.keymap.set('n', '<leader>?', function() require('telescope.builtin').keymaps() end, { desc = 'List the keys, to search' })
+vim.keymap.set('n', '<leader>H', '<cmd>help gbp<cr>', { desc = "[H]elp: the Editor's guide and keys by task (:help gbp)" })
 
 -- Turn format-on-save off and on (conform reads these flags, SECTION 7 of init.lua)
 vim.api.nvim_create_user_command('FormatDisable', function(args)

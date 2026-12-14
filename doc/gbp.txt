@@ -19,8 +19,9 @@ Editor opens beside it to Review what the Agent changed.  <leader> is <Space>;
 ==============================================================================
 1. The loop                                                         *gbp-loop*
 
-  1. `prefix C` (Claude Code) or `prefix O` (opencode): a new Agent window, in
-     the current pane's directory.  Ask the Agent for something.
+  1. `prefix C` (Claude Code) or `prefix O` (opencode): the Agent window, made
+     in the current pane's directory if the session has none.  Ask the Agent
+     for something.
   2. `prefix E`: the Editor, opened on the Review (|:Review|) as a column on
      the right.  Files the Agent changes reload as it works, also while the
      Editor is in the background, and a message says which.
@@ -37,8 +38,9 @@ Edit approval: see |gbp-agents|.
 ==============================================================================
 2. tmux keys                                                        *gbp-tmux*
 
-  prefix C          a window running Claude Code (`claude --ide`)
-  prefix O          a window running opencode (`opencode --port`)
+  prefix C          Claude Code: the one in this session, or else a new
+                    window running `claude --ide`
+  prefix O          opencode: the same, with `opencode --port`
   prefix E          from the Agent, the Editor (opening it on the Review,
                     full height on the right, 60% wide); from the Editor,
                     back to the Agent

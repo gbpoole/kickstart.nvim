@@ -23,7 +23,7 @@ prefix ? does its own).  which-key shows what follows a key as you type it.
   1. `prefix C` (Claude Code) or `prefix O` (opencode): the Agent window, made
      in the current pane's directory if the session has none.  Ask the Agent
      for something.
-  2. `prefix E`: the Editor, opened on the Review (|:Review|) as a column on
+  2. `prefix e`: the Editor, opened on the Review (|:Review|) as a column on
      the right.  Files the Agent changes reload as it works, also while the
      Editor is in the background, and a message says which.
   3. Read the changes: `]c`/`[c` between hunks, <leader>hs stages one you
@@ -31,7 +31,7 @@ prefix ? does its own).  which-key shows what follows a key as you type it.
      zooms the Editor.
   4. Point the Agent at something: select it and <leader>acs (Claude) or
      <leader>aoa (opencode); the Agent sees what's open and selected here.
-  5. `prefix E` again: back to the Agent.  Commit when the Review is clean.
+  5. `prefix e` again: back to the Agent.  Commit when the Review is clean.
 
 An edit the Agent proposes (rather than just writes) opens here as a diff for
 Edit approval: see |gbp-agents|.
@@ -42,10 +42,11 @@ Edit approval: see |gbp-agents|.
   prefix C          Claude Code: the one in this session, or else a new
                     window running `claude --ide`
   prefix O          opencode: the same, with `opencode --port`
-  prefix E          from the Agent, the Editor (opening it on the Review,
+  prefix e          from the Agent, the Editor (opening it on the Review,
                     full height on the right, 60% wide); from the Editor,
                     back to the Agent
   prefix ?          tmux's keys, gbpEnv's first, to search
+  prefix E          gbpenv fix, in a popup (as a click on the gbpEnv item)
   prefix z          zoom the pane (tmux's own)
   prefix H J K L    resize the pane
   prefix P          the pane mode (PANE on the status line), with no prefix:

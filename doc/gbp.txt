@@ -49,9 +49,10 @@ Edit approval: see |gbp-agents|.
   prefix z          zoom the pane (tmux's own)
   prefix H J K L    resize the pane
   prefix P          the pane mode (PANE on the status line), with no prefix:
-                      h j k l   move the pane (swap with its neighbour)
+                      h j k l   another pane
+                      C-h ... C-l   move the pane (swap with its neighbour)
                       H J K L   resize it      o O   rotate the panes
-                      C-h ... C-l   another pane   =   spread them evenly
+                      =   spread them evenly
                       t   turn the pane and its partner (stacked <-> side
                           by side)   | -   all side by side, stacked
                       Space   the next layout

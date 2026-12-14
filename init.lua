@@ -420,6 +420,9 @@ do
       { '<leader>c', group = '[C]ode' },
       { '<leader>g', group = '[G]it' },
       { '<leader>x', group = 'Trouble lists' },
+      -- Vim's own, in a diff (gitsigns maps them to the hunks in a file it watches)
+      { ']c', desc = 'Next change' },
+      { '[c', desc = 'Previous change' },
     },
   }
 

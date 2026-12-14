@@ -3,7 +3,8 @@
 The Editor is this Neovim; an Agent is Claude Code or opencode.  The Agent is
 the main tool: it runs in a tmux window of its own (the Agent window), and the
 Editor opens beside it to Review what the Agent changed.  <leader> is <Space>;
-<leader>? opens this help.
+<leader>H opens this help, and <leader>? lists every key, to search (as tmux's
+prefix ? does its own).  which-key shows what follows a key as you type it.
 
 1. The loop ................................................ |gbp-loop|
 2. tmux keys ............................................... |gbp-tmux|
@@ -44,7 +45,18 @@ Edit approval: see |gbp-agents|.
   prefix E          from the Agent, the Editor (opening it on the Review,
                     full height on the right, 60% wide); from the Editor,
                     back to the Agent
+  prefix ?          tmux's keys, gbpEnv's first, to search
   prefix z          zoom the pane (tmux's own)
+  prefix H J K L    resize the pane
+  prefix P          the pane mode (PANE on the status line), with no prefix:
+                      h j k l   another pane
+                      C-h ... C-l   move the pane (swap with its neighbour)
+                      H J K L   resize it      o O   rotate the panes
+                      =   spread them evenly
+                      t   turn the pane and its partner (stacked <-> side
+                          by side)   | -   all side by side, stacked
+                      Space   the next layout
+                    prefix P again, or Esc, leaves it
   prefix N          a new session, by name, in this directory
   prefix f          the sessionizer: pick a project or session
   C-h C-j C-k C-l   move between Editor windows and tmux panes alike
@@ -77,6 +89,8 @@ Found by its directory: run it as `opencode --port` (`prefix O` does).
   <leader>gb        the branch's changes since a base (asks; origin/HEAD)
   <leader>gf        this file's history       <leader>gl   the repo's log
   <leader>gq        close the review
+The Review opens with the cursor in the diff (the working-tree side): ]c and
+[c move between its changes, <Tab> and <S-Tab> between its files.
 
 In a buffer (gitsigns):
   ]c  [c            next, previous hunk

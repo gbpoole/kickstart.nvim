@@ -1,250 +1,74 @@
--- Neovim options file for gbp
+-- gbp's options: only where they differ from Neovim's defaults and SECTION 1 of init.lua
 
--- Reduce boilerplate with these: {{{
-local GBP_HOME = os.getenv 'GBP_HOME'
-local CACHE_HOME = GBP_HOME and (GBP_HOME .. '/.cache') or vim.fn.stdpath 'cache'
-local vo = vim.opt -- option objects
-local oo = vim.o -- global options
--- local go = vim.g -- global options
--- local wo = vim.wo -- window options
--- local bo = vim.bo -- buffer options
--- }}}
+-- Swap, backup and undo files under gbpEnv's cache
+local cache = vim.env.GBP_HOME and (vim.env.GBP_HOME .. '/.cache') or vim.fn.stdpath 'cache'
+vim.o.directory = cache .. '/vim/swap//'
+vim.o.backupdir = cache .. '/vim/bkp//'
+vim.o.undodir = cache .. '/vim/undo//'
+for _, dir in ipairs { vim.o.directory, vim.o.backupdir, vim.o.undodir } do
+  vim.fn.mkdir(dir, 'p')
+end
+vim.o.swapfile = false
 
--- Set Diagnostic icons
-local signs = { Error = '', Warn = '', Hint = '', Info = '' }
-for type, icon in pairs(signs) do
-  local hl = 'DiagnosticSign' .. type
-  vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+-- No plugin here is written in these languages (Python's provider stays: pynvim is in gbpEnv's default env)
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_node_provider = 0
+
+vim.o.relativenumber = true
+vim.o.cursorlineopt = 'number' -- Highlight the line number only
+vim.o.scrolloff = 20
+vim.o.cmdheight = 2
+vim.o.title = true -- Show the file name in the terminal's title
+vim.o.pumblend = 20 -- Opacity of the completion menu
+
+vim.o.autowrite = true -- Write the buffer when switching files
+vim.o.autoread = true -- Reload a buffer changed on disk (when nothing in it has changed here)
+vim.o.gdefault = true -- :s replaces every match on the line, without /g
+vim.o.spelllang = 'en_au'
+vim.o.fileformats = 'unix,mac,dos'
+vim.o.exrc = vim.env.NVIM_ENABLE_EXRC == '1' -- Read a project's .nvim.lua only when asked to
+vim.o.wildmode = 'list:longest,full'
+
+-- Indenting: 4 spaces (guess-indent follows the file where it can tell)
+vim.o.expandtab = true
+vim.o.shiftwidth = 4
+vim.o.tabstop = 4
+vim.o.smartindent = true
+
+-- Wrapping
+vim.o.linebreak = true -- Wrap at word boundaries
+vim.o.wrapmargin = 2
+vim.opt.formatoptions:remove 'cro' -- No comment leader on a new line
+vim.opt.formatoptions:append 'lj' -- Leave long lines alone; drop comment leaders when joining
+vim.opt.nrformats:remove 'octal' -- <C-a> on 007 gives 008
+vim.opt.listchars = { tab = '▸ ', eol = '↵', trail = '·', nbsp = '␣' }
+vim.opt.diffopt:append 'vertical'
+
+if vim.g.have_nerd_font then
+  vim.diagnostic.config {
+    signs = {
+      text = {
+        [vim.diagnostic.severity.ERROR] = '\u{f057}',
+        [vim.diagnostic.severity.WARN] = '\u{f071}',
+        [vim.diagnostic.severity.INFO] = '\u{f05a}',
+        [vim.diagnostic.severity.HINT] = '\u{f0eb}',
+      },
+    },
+  }
 end
 
--- -- Avoid modeline vulnerability: {{{
--- oo.nomodeline = false
---
--- -- Set-up secure modeline as per: https://blog.firosolutions.com/exploits/vimsploit/
--- oo.secure_modelines_verbose = 0
--- oo.secure_modelines_modelines = 15
--- -- }}}
-
--- OPTIONS {{{
-
-oo.fileencoding = 'utf-8' -- the encodibg written to a file
-oo.title = true -- Show filename in titlebar of window
--- oo.foldmethod = 'marker'   -- Enable marker folding for vimrc
--- (secure modeline covers other cases)
--- oo.nomore = true -- Don't page long listings
--- oo.cpoptions-=a         -- Don't set # after a :read
-oo.autowrite = true -- Save buffer automatically when changing files
-oo.swapfile = false
-oo.autoread = true -- Always reload buffer when external changes detected
-oo.backspace = 'indent,eol,start' -- BS past autoindents, line boundaries,
---     and even the start of insertion
-oo.fileformats = 'unix,mac,dos' -- Handle Mac and DOS line-endings
--- but prefer Unix endings
---Wildmenu:
---   First tab: longest match, list in the statusbar.
---   Following tabs: cycle through matches
-oo.wildmenu = true -- show list instead of just completing
-oo.wildmode = 'list:longest,full' -- Show list of completions
---   and complete as much as possible,
---   then iterate full completions
--- oo.wildmenu wildmode=longest:full,full
-
-oo.showmode = false -- Suppress mode change messages
-oo.termguicolors = true -- Enable true color in modern terminals/tmux
-oo.updatetime = 300 -- Faster diagnostics/refresh
-oo.scrolloff = 20 -- Scroll when X lines from top/bottom
-oo.visualbell = false -- Turn off visual beep
-oo.laststatus = 2 -- Always display a status line
-oo.cmdheight = 2 -- Better display for messages
-oo.hlsearch = true -- Highlight searches
-oo.hidden = true -- Don't unload a buffer when abandoning it
-oo.clipboard = 'unnamedplus' -- To work in tmux
-oo.spelllang = 'en_au' -- Australian spelling
-oo.secure = true -- Secure mode for reading vimrc, exrc files etc. in current dir
-oo.exrc = vim.env.NVIM_ENABLE_EXRC == '1' -- Allow local vimrc only when explicitly enabled
-oo.autoindent = true -- Autoindent
-oo.smartindent = true -- Note that this might mess with python comment indents.
--- oo.vim_indent_cont = 0 -- No magic shifts on Vim line continuations
-oo.wrap = true -- Wrap lines
-oo.linebreak = true -- Wrap at breaks
-oo.textwidth = 0
-oo.wrapmargin = 2
-oo.display = 'lastline'
-vo.formatoptions:append 'l' -- Dont mess with the wrapping of existing lines
-
--- Tabs
-oo.smarttab = true
-oo.expandtab = true -- convert tabs to spaces
-oo.shiftwidth = 4 -- the number of spaces inserted for each indentation
-oo.tabstop = 4 -- the number of space inserted for a tab
-
-vo.nrformats:remove 'octal' -- make sure that numbers starting with a 0 are not
--- treated as octals when using CRTL-A or X to increment
--- or decrement
-
-oo.incsearch = true -- Highlight matches as you type
-oo.showmatch = true -- Show matching paren
--- oo.infercase = true              -- Adjust completions to match case
-oo.gdefault = true -- g flag on sed subs automatically
-
-oo.directory = CACHE_HOME .. '/vim/swap//'
-oo.backupdir = CACHE_HOME .. '/vim/bkp//'
-
--- List mode stuff
-oo.list = true -- Start in list mode by default
-vim.opt.listchars = { -- Set hidden characters
-  tab = '▸ ',
-  eol = '↵',
-  trail = '·',
-}
-
-oo.number = true -- Show line numbers
-oo.relativenumber = true -- Show relative line numbers
-oo.cursorline = true -- highlight current line
-oo.cursorlineopt = 'number' -- highlight current line
-oo.mouse = 'a' -- enable mouse for all modes settings.  Also avoids copying line numbers:
--- https://stackoverflow.com/questions/5728259/how-to-clear-the-line-number-in-vim-when-copying
-
--- Persistant undo
-oo.undofile = true -- Turn-on persistent undo
-oo.undolevels = 1000 -- Save a lot of back-history
-oo.undodir = CACHE_HOME .. '/vim/undo//' -- Save all undo files in a single location
---    (less messy, more risky)...
-
--- Disabled options
---oo.titlestring=%t%(\ %M%)%(\ (%{expand(\"%:~:.:h\")})%)%(\ %a%)
---oo.complete-=t                             -- I don't use tags, so no need to search for them
---oo.updatecount=50                          -- Save buffer every X chars typed
---oo.timeout timeoutlen=300 ttimeoutlen=300  -- Keycodes and maps timeout in 3/10 sec...
---oo.shellcmdflag=-ic                        -- Use an interactive shell to allow use of command line aliases
---oo.c_syntax_for_h = 1                    -- Use c-syntax
---
---oo.wildignore+=*.o,*.obj,*.pyc,
---            \*.aux,*.blg,*.fls,*.blg,*.fdb_latexmk,*.latexmain,.DS_Store,
---            \Session.vim,Project.vim,tags,.tags,.sconsign.dblite,.ccls-cache
---
--- Set suffixes that are ignored with multiple match
---oo.suffixes=.bak,~,.o,.info,.swp,.obj
-
-oo.pumblend = 20 -- opacity for popupmenu
-oo.inccommand = 'split' -- Live substitution
-
-for _, dir in ipairs { oo.directory, oo.backupdir, oo.undodir } do
-  local expanded = vim.fn.expand(dir)
-  if vim.fn.isdirectory(expanded) == 0 then
-    vim.fn.mkdir(expanded, 'p')
-  end
-end
-
--- don't give |ins-completion-menu| messages.
--- oo.shortmess+=c
-
--- always show signcolumns
-oo.signcolumn = 'yes'
-
--- Change visual highlighting colour
--- hi Visual cterm=bold ctermbg=Grey ctermfg=NONE
-
--- Prefer vertical orientation when using :diffsplit
-vo.diffopt:append 'vertical'
-
--- Goto last location in non-empty files
---autocmd BufReadPost *  if line("'\"") > 1 && line("'\"") <= line("$")
---                   \|     exe "normal! g`\""
---                   \|  endif
-
--- Smarter search behaviour {{{
--- Absolute direction for n and N...
--- nnoremap  <silent><expr> n  'Nn'[v:searchforward] . ":call HLNext()\<CR>"
--- nnoremap  <silent><expr> N  'nN'[v:searchforward] . ":call HLNext()\<CR>"
-
---Delete in normal mode to switch off highlighting till next search and clear messages...
--- Nmap <silent> <BS> [Cancel highlighting]  :call HLNextOff() <BAR> :nohlsearch <CR>
-
---Double-delete to remove trailing whitespace...
--- function! TrimTrailingWS ()
---     if search('\s\+$', 'cnw')
---         :%s/\s\+$//g
---     endif
--- endfunction
--- Nmap <silent> <BS><BS>  [Remove trailing whitespace] mz:call TrimTrailingWS()<CR>`z
-
--- }}}
-
--- Smart wrapping {{{
-
--- No smartwrapping in any of these files...
---oo.SW_IGNORE_FILES = '.vimrc,*.vim,*.pl,*.pm,**/bin/**'
-
--- oo.comments-=s1:/*,mb:*,ex:*/      --Don't recognize C comments
--- oo.comments-=:XCOMM                --Don't recognize lmake comments
--- oo.comments-=:%                    --Don't recognize PostScript comments
--- oo.comments-=:#                    --Don't recognize Perl/shell comments
--- oo.comments+=fb:*                  --Star-space is a bullet
--- oo.comments+=fb:-                  --Dash-space is a bullets
-
---[[
-  c       Auto-wrap comments using 'textwidth', inserting the current comment
-          leader automatically.
-                                                          fo-r
-  r       Automatically insert the current comment leader after hitting
-          <Enter> in Insert mode.
-                                                          fo-o
-  o       Automatically insert the current comment leader after hitting 'o' or
-          'O' in Normal mode.  In case comment is unwanted in a specific place
-          use CTRL-U to quickly delete it. i_CTRL-U
-  --]]
-vo.formatoptions:remove 'cro'
-vo.formatoptions:append 'j' -- Remove comment introducers when joining comment lines
--- oo.cinoptions+=#1
--- oo.cinkeys-=0#
--- }}}
-
---And no shift magic on comments...
--- function! ShiftLine() range
---     oo.nosmartindent
---     exec "normal! " . v:count . ">>"
---     oo.smartindent
---     silent! call repeat#set( "\<Plug>ShiftLine" )
--- endfunction
--- nmap <silent>  >>  <Plug>ShiftLine
--- nnoremap <Plug>ShiftLine :call ShiftLine()<CR>
-
--- function! InitBackupDir()
---   if exists('*mkdir')
---     if !isdirectory(&directory)
---       call mkdir(&directory)
---     endif
---     if !isdirectory(&backupdir)
---       call mkdir(&backupdir)
---     endif
---     if !isdirectory(&undodir)
---       call mkdir(&undodir)
---     endif
---   endif
---   oo.l:missing_dir = 0
---   if !isdirectory(&directory)
---     oo.l:missing_dir = 1
---   endif
---   if !isdirectory(&backupdir)
---     oo.l:missing_dir = 1
---   endif
---   if !isdirectory(&undodir)
---     oo.l:missing_dir = 1
---   endif
---   if l:missing_dir
---     echo 'Warning: Unable to create scratch directories:' &directory ',' &backupdir 'and' &undodir
---     echo 'Try: mkdir -p' &directory
---     echo 'and: mkdir -p' &backupdir
---     echo 'and: mkdir -p' &undodir
---     oo.directory=.
---     oo.backupdir=.
---     oo.undodir=.
---   endif
--- endfunction
--- call InitBackupDir()
-
--- Assorted Leader Commands {{{
---  nnoremap <leader><esc> :bd<CR>
---  nnoremap <silent> <ctrl>Y 0vg_y -- Make sure yank-line does not include the <CR>
--- }}}
+-- Go back to where you were when you last edited a file (:help last-position-jump)
+vim.api.nvim_create_autocmd('BufReadPost', {
+  desc = 'Go to the last position in a file',
+  group = vim.api.nvim_create_augroup('gbp-last-position', { clear = true }),
+  callback = function(args)
+    local ignore = { gitcommit = true, gitrebase = true }
+    if ignore[vim.bo[args.buf].filetype] or vim.bo[args.buf].buftype ~= '' then return end
+    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+    if mark[1] > 1 and mark[1] <= vim.api.nvim_buf_line_count(args.buf) then
+      vim.api.nvim_win_set_cursor(0, mark)
+      vim.cmd 'normal! zv'
+    end
+  end,
+})

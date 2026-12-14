@@ -45,6 +45,12 @@ Edit approval: see |gbp-agents|.
                     full height on the right, 60% wide); from the Editor,
                     back to the Agent
   prefix z          zoom the pane (tmux's own)
+  prefix H J K L    resize the pane
+  prefix P          the pane mode (PANE on the status line), with no prefix:
+                      h j k l   move the pane (swap with its neighbour)
+                      H J K L   resize it      o O   rotate the panes
+                      C-h ... C-l   another pane   =   spread them evenly
+                    prefix P again, or Esc, leaves it
   prefix N          a new session, by name, in this directory
   prefix f          the sessionizer: pick a project or session
   C-h C-j C-k C-l   move between Editor windows and tmux panes alike

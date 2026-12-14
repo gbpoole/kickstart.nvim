@@ -89,6 +89,8 @@ Found by its directory: run it as `opencode --port` (`prefix O` does).
   <leader>gb        the branch's changes since a base (asks; origin/HEAD)
   <leader>gf        this file's history       <leader>gl   the repo's log
   <leader>gq        close the review
+The Review opens with the cursor in the diff (the working-tree side): ]c and
+[c move between its changes, <Tab> and <S-Tab> between its files.
 
 In a buffer (gitsigns):
   ]c  [c            next, previous hunk

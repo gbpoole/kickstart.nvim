@@ -1,3 +1,16 @@
+:Review	gbp.txt	/*:Review*
+gbp	gbp.txt	/*gbp*
+gbp-agents	gbp.txt	/*gbp-agents*
+gbp-code	gbp.txt	/*gbp-code*
+gbp-edit	gbp.txt	/*gbp-edit*
+gbp-find	gbp.txt	/*gbp-find*
+gbp-loop	gbp.txt	/*gbp-loop*
+gbp-misc	gbp.txt	/*gbp-misc*
+gbp-move	gbp.txt	/*gbp-move*
+gbp-review	gbp.txt	/*gbp-review*
+gbp-tmux	gbp.txt	/*gbp-tmux*
+gbp-upkeep	gbp.txt	/*gbp-upkeep*
+gbp.txt	gbp.txt	/*gbp.txt*
 kickstart-is	kickstart.txt	/*kickstart-is*
 kickstart-is-not	kickstart.txt	/*kickstart-is-not*
 kickstart.nvim	kickstart.txt	/*kickstart.nvim*

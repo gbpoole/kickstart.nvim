@@ -1,5 +1,7 @@
 -- gbp's keymaps and commands that belong to no plugin
 
+vim.keymap.set('n', '<leader>?', '<cmd>help gbp<cr>', { desc = "The Editor's keys by task (:help gbp)" })
+
 -- Turn format-on-save off and on (conform reads these flags, SECTION 7 of init.lua)
 vim.api.nvim_create_user_command('FormatDisable', function(args)
   if args.bang then

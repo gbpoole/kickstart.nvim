@@ -415,6 +415,8 @@ do
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
       { '<leader>a', group = '[A]gents', mode = { 'n', 'v' } },
+      { '<leader>ac', group = '[C]laude Code', mode = { 'n', 'v' } },
+      { '<leader>ao', group = '[O]pencode', mode = { 'n', 'v' } },
       { '<leader>c', group = '[C]ode' },
       { '<leader>g', group = '[G]it' },
       { '<leader>x', group = 'Trouble lists' },
@@ -1112,6 +1114,7 @@ end
 -- gbp's own options and keymaps, after everything else so they win
 require 'custom.options'
 require 'custom.keymaps'
+require 'custom.reload'
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

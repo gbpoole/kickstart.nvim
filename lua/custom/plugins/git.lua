@@ -3,7 +3,15 @@
 
 vim.pack.add { 'https://github.com/dlyongemallo/diffview-plus.nvim' }
 require('diffview').setup {}
-vim.keymap.set('n', '<leader>gr', '<cmd>DiffviewOpen<cr>', { desc = '[G]it [r]eview: changes in the working tree' })
+-- :Review, which prefix E opens a new Editor on (from the Agent's tmux window)
+vim.api.nvim_create_user_command('Review', function()
+  if vim.fs.root(vim.fn.getcwd(), '.git') then
+    vim.cmd 'DiffviewOpen'
+  else
+    vim.notify('Not in a git repo: no changes to Review', vim.log.levels.WARN)
+  end
+end, { desc = 'Review the changes in the working tree' })
+vim.keymap.set('n', '<leader>gr', '<cmd>Review<cr>', { desc = '[G]it [r]eview: changes in the working tree' })
 vim.keymap.set('n', '<leader>gb', function()
   vim.ui.input({ prompt = 'Review changes since (branch, commit): ', default = 'origin/HEAD' }, function(base)
     if base and base ~= '' then vim.cmd('DiffviewOpen ' .. base .. '...HEAD') end

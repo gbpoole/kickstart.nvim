@@ -52,6 +52,9 @@ Edit approval: see |gbp-agents|.
                       h j k l   move the pane (swap with its neighbour)
                       H J K L   resize it      o O   rotate the panes
                       C-h ... C-l   another pane   =   spread them evenly
+                      t   turn the pane and its partner (stacked <-> side
+                          by side)   | -   all side by side, stacked
+                      Space   the next layout
                     prefix P again, or Esc, leaves it
   prefix N          a new session, by name, in this directory
   prefix f          the sessionizer: pick a project or session

@@ -853,6 +853,7 @@ do
   end, ensure_installed)
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+  vim.g.gbp_mason_tools = ensure_installed -- (gbpEnv's test_nvim.sh checks these installed)
 
   for name, server in pairs(servers) do
     vim.lsp.config(name, server)

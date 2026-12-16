@@ -852,7 +852,8 @@ do
     return false
   end, ensure_installed)
 
-  require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+  -- (installed once treesitter's parsers are, below, not at start)
+  require('mason-tool-installer').setup { ensure_installed = ensure_installed, run_on_start = false }
   vim.g.gbp_mason_tools = ensure_installed -- (gbpEnv's test_nvim.sh checks these installed)
 
   for name, server in pairs(servers) do
@@ -1030,7 +1031,9 @@ do
   -- vimtex highlights LaTeX itself, and asks that treesitter leave it alone
   local skip_languages = { latex = true }
   vim.g.gbp_parsers = parsers -- (gbpEnv's test_nvim.sh waits for these to install)
-  require('nvim-treesitter').install(parsers)
+  -- Then the Mason tools (above).  On a first start, both at once (some 30
+  -- processes) can fail a callback with ENOTCONN on macOS.
+  require('nvim-treesitter').install(parsers):await(vim.schedule_wrap(function() require('mason-tool-installer').check_install(false) end))
 
   ---@param buf integer
   ---@param language string
